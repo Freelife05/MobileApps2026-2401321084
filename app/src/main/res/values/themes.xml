@@ -13,6 +13,17 @@
         <item name="colorOnBackground">@color/light_on_background</item>
         <item name="colorSurface">@color/light_surface</item>
         <item name="colorOnSurface">@color/light_on_surface</item>
+        <item name="colorSurfaceVariant">@color/light_surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/light_on_surface_variant</item>
+        <item name="colorOutline">@color/light_outline</item>
+        <item name="colorSurfaceContainerLowest">@color/light_surface_container_lowest</item>
+        <item name="colorSurfaceContainerLow">@color/light_surface_container_low</item>
+        <item name="colorSurfaceContainer">@color/light_surface_container</item>
+        <item name="colorSurfaceContainerHigh">@color/light_surface_container_high</item>
+        <item name="colorSurfaceContainerHighest">@color/light_surface_container_highest</item>
+        <item name="colorSurfaceInverse">@color/light_surface_inverse</item>
+        <item name="colorOnSurfaceInverse">@color/light_on_surface_inverse</item>
+        <item name="colorPrimaryInverse">@color/light_primary_inverse</item>
     </style>
 
     <style name="Theme.BookCatalog" parent="Base.Theme.BookCatalog" />

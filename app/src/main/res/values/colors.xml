@@ -30,4 +30,30 @@
     <color name="dark_on_background">#FFF0DFD4</color>
     <color name="dark_surface">#FF1A120B</color>
     <color name="dark_on_surface">#FFF0DFD4</color>
+
+    <!-- Light surfaces and outlines -->
+    <color name="light_surface_variant">#FFF3DFD1</color>
+    <color name="light_on_surface_variant">#FF51443A</color>
+    <color name="light_outline">#FF84746A</color>
+    <color name="light_surface_container_lowest">#FFFFFFFF</color>
+    <color name="light_surface_container_low">#FFFFF1E9</color>
+    <color name="light_surface_container">#FFFAEBE2</color>
+    <color name="light_surface_container_high">#FFF4E5DC</color>
+    <color name="light_surface_container_highest">#FFEEE0D7</color>
+    <color name="light_surface_inverse">#FF382F28</color>
+    <color name="light_on_surface_inverse">#FFFDEEE5</color>
+    <color name="light_primary_inverse">#FFFFB870</color>
+
+    <!-- Dark surfaces and outlines -->
+    <color name="dark_surface_variant">#FF51443A</color>
+    <color name="dark_on_surface_variant">#FFD6C3B5</color>
+    <color name="dark_outline">#FF9E8E81</color>
+    <color name="dark_surface_container_lowest">#FF140D07</color>
+    <color name="dark_surface_container_low">#FF221A13</color>
+    <color name="dark_surface_container">#FF271E17</color>
+    <color name="dark_surface_container_high">#FF322821</color>
+    <color name="dark_surface_container_highest">#FF3D332B</color>
+    <color name="dark_surface_inverse">#FFF0DFD4</color>
+    <color name="dark_on_surface_inverse">#FF382F28</color>
+    <color name="dark_primary_inverse">#FF8A5100</color>
 </resources>

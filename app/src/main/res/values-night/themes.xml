@@ -13,5 +13,16 @@
         <item name="colorOnBackground">@color/dark_on_background</item>
         <item name="colorSurface">@color/dark_surface</item>
         <item name="colorOnSurface">@color/dark_on_surface</item>
+        <item name="colorSurfaceVariant">@color/dark_surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/dark_on_surface_variant</item>
+        <item name="colorOutline">@color/dark_outline</item>
+        <item name="colorSurfaceContainerLowest">@color/dark_surface_container_lowest</item>
+        <item name="colorSurfaceContainerLow">@color/dark_surface_container_low</item>
+        <item name="colorSurfaceContainer">@color/dark_surface_container</item>
+        <item name="colorSurfaceContainerHigh">@color/dark_surface_container_high</item>
+        <item name="colorSurfaceContainerHighest">@color/dark_surface_container_highest</item>
+        <item name="colorSurfaceInverse">@color/dark_surface_inverse</item>
+        <item name="colorOnSurfaceInverse">@color/dark_on_surface_inverse</item>
+        <item name="colorPrimaryInverse">@color/dark_primary_inverse</item>
     </style>
 </resources>
