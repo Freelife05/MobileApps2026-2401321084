@@ -6,10 +6,33 @@
     <string name="book_list_empty_title">No books yet</string>
     <string name="book_list_empty_hint">Tap + to add your first book</string>
     <string name="add_book">Add book</string>
+    <string name="book_deleted">\"%1$s\" deleted</string>
+    <string name="undo">Undo</string>
+    <string name="unknown_author">Unknown author</string>
 
-    <!-- Book detail -->
+    <!-- Reading status -->
+    <string name="status_want_to_read">Want to read</string>
+    <string name="status_reading">Reading</string>
+    <string name="status_read">Read</string>
+
+    <!-- Book detail / form -->
     <string name="title_book_detail">Book details</string>
-    <string name="new_book">New book</string>
-    <string name="book_number">Book #%1$d</string>
-    <string name="book_detail_placeholder">Book information will appear here.</string>
+    <string name="title_add_book">Add book</string>
+    <string name="title_edit_book">Edit book</string>
+    <string name="hint_title">Title *</string>
+    <string name="hint_authors">Author(s)</string>
+    <string name="hint_isbn">ISBN</string>
+    <string name="hint_publisher">Publisher</string>
+    <string name="hint_published_date">Published (year)</string>
+    <string name="hint_page_count">Pages</string>
+    <string name="hint_note">Note</string>
+    <string name="label_status">Reading status</string>
+    <string name="save">Save</string>
+    <string name="delete">Delete</string>
+    <string name="cancel">Cancel</string>
+    <string name="book_saved">Book saved</string>
+    <string name="error_title_required">Title is required</string>
+    <string name="error_page_count_invalid">Enter a positive whole number</string>
+    <string name="delete_book_title">Delete book?</string>
+    <string name="delete_book_message">\"%1$s\" will be removed from your catalog.</string>
 </resources>
