@@ -2,6 +2,9 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
+    <!-- Needed to look up books by ISBN in Open Library. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+
     <application
         android:name=".BookCatalogApplication"
         android:allowBackup="true"

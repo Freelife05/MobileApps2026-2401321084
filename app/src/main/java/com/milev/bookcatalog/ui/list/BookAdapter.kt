@@ -14,9 +14,7 @@ import com.milev.bookcatalog.ui.labelRes
  * Turns the list of books into rows. ListAdapter + DiffUtil only redraw
  * the rows that actually changed, instead of the whole list.
  */
-class BookAdapter(
-    private val onBookClick: (Book) -> Unit,
-) : ListAdapter<Book, BookAdapter.BookViewHolder>(BookDiff) {
+class BookAdapter(private val onBookClick: (Book) -> Unit) : ListAdapter<Book, BookAdapter.BookViewHolder>(BookDiff) {
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): BookViewHolder {
         val binding = ItemBookBinding.inflate(LayoutInflater.from(parent.context), parent, false)
@@ -29,10 +27,8 @@ class BookAdapter(
 
     fun bookAt(position: Int): Book = getItem(position)
 
-    class BookViewHolder(
-        private val binding: ItemBookBinding,
-        private val onBookClick: (Book) -> Unit,
-    ) : RecyclerView.ViewHolder(binding.root) {
+    class BookViewHolder(private val binding: ItemBookBinding, private val onBookClick: (Book) -> Unit) :
+        RecyclerView.ViewHolder(binding.root) {
 
         fun bind(book: Book) {
             val context = binding.root.context

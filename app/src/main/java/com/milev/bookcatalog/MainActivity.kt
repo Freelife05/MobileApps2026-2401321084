@@ -32,7 +32,7 @@ class MainActivity : AppCompatActivity() {
                 systemBars.left,
                 systemBars.top,
                 systemBars.right,
-                maxOf(systemBars.bottom, keyboard.bottom),
+                maxOf(systemBars.bottom, keyboard.bottom)
             )
             insets
         }

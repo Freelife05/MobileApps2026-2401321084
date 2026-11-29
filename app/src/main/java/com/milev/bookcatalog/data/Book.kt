@@ -18,5 +18,5 @@ data class Book(
     val coverUrl: String = "",
     val status: ReadingStatus = ReadingStatus.WANT_TO_READ,
     val note: String = "",
-    val addedAt: Long = System.currentTimeMillis(),
+    val addedAt: Long = System.currentTimeMillis()
 )

@@ -35,4 +35,20 @@
     <string name="error_page_count_invalid">Enter a positive whole number</string>
     <string name="delete_book_title">Delete book?</string>
     <string name="delete_book_message">\"%1$s\" will be removed from your catalog.</string>
+
+    <!-- Theme switch -->
+    <string name="theme">Theme</string>
+    <string name="choose_theme">Choose theme</string>
+    <string name="theme_system">Same as phone</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+
+    <!-- ISBN lookup (Open Library) -->
+    <string name="search_isbn">Search by ISBN</string>
+    <string name="isbn_helper">Tap the search icon to fill in the details</string>
+    <string name="isbn_searching">Searching Open Library…</string>
+    <string name="isbn_found">Details filled in from Open Library</string>
+    <string name="error_isbn_invalid">Enter a valid 10 or 13 digit ISBN</string>
+    <string name="error_isbn_not_found">No book found for this ISBN</string>
+    <string name="error_network">Could not connect. Check your internet connection.</string>
 </resources>

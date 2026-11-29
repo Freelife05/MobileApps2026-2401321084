@@ -1,0 +1,7 @@
+# Project-specific detekt settings. Everything not listed here uses detekt's defaults.
+
+complexity:
+  TooManyFunctions:
+    # Fragments must override several lifecycle methods (onCreateView, onViewCreated,
+    # onDestroyView...). Those are required by Android, so they are not counted.
+    ignoreOverridden: true

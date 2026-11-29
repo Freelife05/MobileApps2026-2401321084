@@ -13,11 +13,35 @@
         android:orientation="vertical"
         android:padding="16dp">
 
+        <!-- ISBN first: type it (or scan it) and tap the search icon to fill in the rest. -->
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/isbnLayout"
+            style="?attr/textInputOutlinedStyle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="@string/hint_isbn"
+            app:endIconContentDescription="@string/search_isbn"
+            app:endIconDrawable="@drawable/ic_search"
+            app:endIconMode="custom"
+            app:helperText="@string/isbn_helper"
+            app:helperTextEnabled="true">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/isbnInput"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:digits="0123456789Xx- "
+                android:imeOptions="actionSearch"
+                android:inputType="textNoSuggestions|textCapCharacters"
+                android:maxLength="17" />
+        </com.google.android.material.textfield.TextInputLayout>
+
         <com.google.android.material.textfield.TextInputLayout
             android:id="@+id/titleLayout"
             style="?attr/textInputOutlinedStyle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
             android:hint="@string/hint_title">
 
             <com.google.android.material.textfield.TextInputEditText
@@ -39,21 +63,6 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:inputType="textPersonName|textCapWords" />
-        </com.google.android.material.textfield.TextInputLayout>
-
-        <com.google.android.material.textfield.TextInputLayout
-            style="?attr/textInputOutlinedStyle"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:hint="@string/hint_isbn">
-
-            <com.google.android.material.textfield.TextInputEditText
-                android:id="@+id/isbnInput"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:inputType="number"
-                android:maxLength="13" />
         </com.google.android.material.textfield.TextInputLayout>
 
         <com.google.android.material.textfield.TextInputLayout

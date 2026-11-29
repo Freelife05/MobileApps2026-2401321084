@@ -11,5 +11,7 @@ class BookCatalogApplication : Application() {
     override fun onCreate() {
         super.onCreate()
         container = AppContainer(this)
+        // Apply the saved light/dark choice before the first screen is drawn.
+        container.themeSettings.applySavedTheme()
     }
 }

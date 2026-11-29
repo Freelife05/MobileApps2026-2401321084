@@ -2,22 +2,30 @@ package com.milev.bookcatalog.ui.list
 
 import android.os.Bundle
 import android.view.LayoutInflater
+import android.view.Menu
+import android.view.MenuInflater
+import android.view.MenuItem
 import android.view.View
 import android.view.ViewGroup
 import androidx.core.os.bundleOf
+import androidx.core.view.MenuProvider
 import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
+import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.ItemTouchHelper
 import androidx.recyclerview.widget.RecyclerView
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.snackbar.Snackbar
 import com.milev.bookcatalog.R
+import com.milev.bookcatalog.data.ThemeMode
 import com.milev.bookcatalog.databinding.FragmentBookListBinding
 import com.milev.bookcatalog.ui.appContainer
 import com.milev.bookcatalog.ui.detail.BookDetailFragment
+import com.milev.bookcatalog.ui.labelRes
 
 /**
  * Start screen: the list of the user's books.
@@ -34,11 +42,7 @@ class BookListFragment : Fragment() {
         viewModelFactory { initializer { BookListViewModel(appContainer.bookRepository) } }
     }
 
-    override fun onCreateView(
-        inflater: LayoutInflater,
-        container: ViewGroup?,
-        savedInstanceState: Bundle?,
-    ): View {
+    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
         _binding = FragmentBookListBinding.inflate(inflater, container, false)
         return binding.root
     }
@@ -57,24 +61,59 @@ class BookListFragment : Fragment() {
         }
 
         binding.addBookButton.setOnClickListener { openBook(BookDetailFragment.NEW_BOOK_ID) }
+        addThemeMenu()
+    }
+
+    /** Adds the theme icon to the toolbar; it disappears automatically when this screen closes. */
+    private fun addThemeMenu() {
+        requireActivity().addMenuProvider(
+            object : MenuProvider {
+                override fun onCreateMenu(menu: Menu, menuInflater: MenuInflater) {
+                    menuInflater.inflate(R.menu.menu_book_list, menu)
+                }
+
+                override fun onMenuItemSelected(menuItem: MenuItem): Boolean {
+                    if (menuItem.itemId != R.id.action_theme) return false
+                    showThemeDialog()
+                    return true
+                }
+            },
+            viewLifecycleOwner,
+            Lifecycle.State.RESUMED
+        )
+    }
+
+    /** Lets the user pick light, dark or "same as the phone"; the choice is saved and applied at once. */
+    private fun showThemeDialog() {
+        val themeSettings = appContainer.themeSettings
+        val modes = ThemeMode.entries
+        val labels = modes.map { getString(it.labelRes) }.toTypedArray()
+        MaterialAlertDialogBuilder(requireContext())
+            .setTitle(R.string.choose_theme)
+            .setSingleChoiceItems(labels, modes.indexOf(themeSettings.themeMode)) { dialog, which ->
+                dialog.dismiss()
+                themeSettings.changeTheme(modes[which])
+            }
+            .setNegativeButton(R.string.cancel, null)
+            .show()
     }
 
     private fun openBook(bookId: Long) {
         findNavController().navigate(
             R.id.action_list_to_detail,
-            bundleOf(BookDetailFragment.ARG_BOOK_ID to bookId),
+            bundleOf(BookDetailFragment.ARG_BOOK_ID to bookId)
         )
     }
 
     private fun attachSwipeToDelete(adapter: BookAdapter) {
         val callback = object : ItemTouchHelper.SimpleCallback(
             0,
-            ItemTouchHelper.LEFT or ItemTouchHelper.RIGHT,
+            ItemTouchHelper.LEFT or ItemTouchHelper.RIGHT
         ) {
             override fun onMove(
                 recyclerView: RecyclerView,
                 viewHolder: RecyclerView.ViewHolder,
-                target: RecyclerView.ViewHolder,
+                target: RecyclerView.ViewHolder
             ) = false
 
             override fun onSwiped(viewHolder: RecyclerView.ViewHolder, direction: Int) {
@@ -83,7 +122,7 @@ class BookListFragment : Fragment() {
                 Snackbar.make(
                     binding.root,
                     getString(R.string.book_deleted, book.title),
-                    Snackbar.LENGTH_LONG,
+                    Snackbar.LENGTH_LONG
                 )
                     .setAnchorView(binding.addBookButton)
                     .setAction(R.string.undo) { viewModel.restoreBook(book) }

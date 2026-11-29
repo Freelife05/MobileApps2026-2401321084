@@ -4,5 +4,5 @@ package com.milev.bookcatalog.data
 enum class ReadingStatus {
     WANT_TO_READ,
     READING,
-    READ,
+    READ
 }
